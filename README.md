@@ -11,7 +11,7 @@ It was a team Bachelor of Engineering final-year project at Malnad College of En
 
 ## How it works
 
-1. You upload a thermal image of one hand. No login is needed.
+1. You upload a thermal image of one hand, or press "Try a sample image". No login is needed.
 2. OpenCV turns it to grayscale, resizes it to 128x128, improves the contrast and reduces noise.
 3. A MobileNetV2 model (transfer learning from ImageNet, TensorFlow/Keras) picks one of the four signs.
 4. The page shows the sign and the confidence score.
