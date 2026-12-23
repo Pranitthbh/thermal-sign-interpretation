@@ -5,7 +5,7 @@ It was a team Bachelor of Engineering final-year project at Malnad College of En
 
 **Team:** Pranith B H, Prajwal, Prajwal H R and Benaka Raj
 
-![The app after a prediction: the sign SUPER with 74.5% confidence](screenshot.jpg)
+![Demo: choose an image, press Predict sign, and see the sign SUPER with 74.5% confidence](demo.gif)
 
 *A real prediction on one of our dataset images. The hand is hidden here to protect the volunteer's privacy. The app itself shows the image you upload.*
 
@@ -17,6 +17,8 @@ It was a team Bachelor of Engineering final-year project at Malnad College of En
 4. The page shows the sign and the confidence score.
 
 Uploaded images are not kept. They are deleted right after the prediction.
+
+![The app after a prediction: the sign SUPER with 74.5% confidence](screenshot.jpg)
 
 ## Run it
 
@@ -56,13 +58,11 @@ These numbers are from the original project report, on 41 test images. We ran th
 
 ## Papers
 
-We published a paper about this project with Springer, and an earlier review paper about the topic:
+We presented a paper about this project at a conference and published an earlier review paper in a journal:
 
-> Krishna Swaroop A, Sannidhan M S, C M Naveen Kumar, Prajwal, Pranith B H, Prajwal H R and Benaka Raj. *Transfer Learning with MobileNetV2 for Efficient Hand Sign Detection.* Springer.
+> Krishna Swaroop A, Sannidhan M S, C M Naveen Kumar, Prajwal, Pranith B H, Prajwal H R and Benaka Raj. *Transfer Learning with MobileNetV2 for Efficient Hand Sign Detection.* Presented at the International Conference on Artificial Intelligence in Engineering Systems (ICAIES 2025), Rajeev Institute of Technology, Hassan, India, 26-27 December 2025.
 >
 > Krishna Swaroop A, Prajwal, Pranith B H, Prajwal H R and Benaka Raj. *Thermal-Aided Real Time Sign Interpretation: A Comprehensive Review.* International Journal of Scientific Research in Engineering and Management (IJSREM), vol. 9, no. 6, June 2025. https://doi.org/10.55041/ijsrem50106
-
-<!-- TODO before publishing (Springer paper): check the final title and add the book or journal name, year and DOI link. -->
 
 ## Limits
 
