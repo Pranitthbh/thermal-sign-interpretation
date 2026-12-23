@@ -8,9 +8,9 @@
 <div class="card h-100"><div class="card-body p-4">
 <h2 class="h5 mb-3">1. Your image</h2>
 <form method="post" action="/predict" enctype="multipart/form-data">
-<div class="preview mb-3">
+<div class="preview mb-3" id="box">
 <img id="preview" alt="Your chosen image" {% if image_data %}src="{{ image_data }}"{% else %}hidden{% endif %}>
-<span id="empty" class="p-3 text-center" {% if image_data %}hidden{% endif %}>Your image will show here</span>
+<span id="empty" class="p-3 text-center" {% if image_data %}hidden{% endif %}><strong>Choose an image</strong><span class="d-none d-md-inline"><br>or drop it here</span></span>
 </div>
 <label class="form-label" for="image">Choose an image (PNG, JPG, JPEG or BMP, up to 10 MB)</label>
 <input class="form-control mb-3" type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.bmp" required>
@@ -41,6 +41,20 @@
 </div>
 
 <script>
+// Click the box, or drop a file on it. Keyboard users have the file button below.
+const box = document.getElementById('box');
+box.addEventListener('click', () => document.getElementById('image').click());
+box.addEventListener('dragover', event => { event.preventDefault(); box.classList.add('drag'); });
+box.addEventListener('dragleave', () => box.classList.remove('drag'));
+box.addEventListener('drop', event => {
+    event.preventDefault();
+    box.classList.remove('drag');
+    if (!event.dataTransfer.files.length) return;
+    const input = document.getElementById('image');
+    input.files = event.dataTransfer.files;
+    input.dispatchEvent(new Event('change'));
+});
+
 {% if pred_class %}
 // On a phone the result is below the image, so bring it into view.
 document.getElementById('result').scrollIntoView({block: 'nearest'});
