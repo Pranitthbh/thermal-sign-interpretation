@@ -44,7 +44,7 @@ The images are not shared here, because they come from volunteers.
 
 ## Results
 
-These numbers are from the original project report, on 41 test images:
+These numbers are from the original project report, on 41 test images. We ran the saved model again on the same test split and got the same numbers:
 
 | Sign | Precision | Recall | F1-score | Test images |
 |---|---|---|---|---|
@@ -53,6 +53,16 @@ These numbers are from the original project report, on 41 test images:
 | PALM | 0.69 | 0.90 | 0.78 | 10 |
 | SUPER | 0.89 | 0.80 | 0.84 | 10 |
 | **Accuracy** | | | **0.88** | **41** |
+
+## Papers
+
+We published a paper about this project with Springer, and an earlier review paper about the topic:
+
+> Krishna Swaroop A, Sannidhan M S, C M Naveen Kumar, Prajwal, Pranith B H, Prajwal H R and Benaka Raj. *Transfer Learning with MobileNetV2 for Efficient Hand Sign Detection.* Springer.
+>
+> Krishna Swaroop A, Prajwal, Pranith B H, Prajwal H R and Benaka Raj. *Thermal-Aided Real Time Sign Interpretation: A Comprehensive Review.* International Journal of Scientific Research in Engineering and Management (IJSREM), vol. 9, no. 6, June 2025. https://doi.org/10.55041/ijsrem50106
+
+<!-- TODO before publishing (Springer paper): check the final title and add the book or journal name, year and DOI link. -->
 
 ## Limits
 

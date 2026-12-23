@@ -40,7 +40,7 @@ def load_and_preprocess_data(data_path):
             print(f"Warning: Directory {class_path} not found")
             continue
 
-        for img_name in os.listdir(class_path):
+        for img_name in sorted(os.listdir(class_path)):
             if img_name.lower().endswith(('.jpg', '.jpeg', '.png', '.bmp')):
                 img_path = os.path.join(class_path, img_name)
                 img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
