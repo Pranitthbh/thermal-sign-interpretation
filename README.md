@@ -3,7 +3,7 @@
 A web app that reads a hand sign from a thermal image. It knows four signs: **FIST, ONE, PALM and SUPER**.
 It was a team Bachelor of Engineering final-year project at Malnad College of Engineering, Hassan (2025-26).
 
-**Team:** Pranith B H, Prajwal, Prajwal H R and Benaka Raj
+**Team:** Pranith Bychanahalli Hiriyannagowda (Pranith B H in the papers below), Prajwal, Prajwal H R and Benaka Raj
 
 ![Demo: choose an image, press Predict sign, and see the sign SUPER with 74.5% confidence](demo.gif)
 
