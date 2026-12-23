@@ -10,4 +10,4 @@
 <div class="progress-bar" style="width: {{ confidence * 100 }}%"></div>
 </div>
 <p class="small">Confidence is how sure the model is. It can still be wrong.</p>
-<button class="btn btn-outline-primary" type="button" onclick="speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('The predicted sign is {{ pred_class }}'))">🔊 Speak</button>
+<button class="btn btn-outline-primary" type="button" onclick="speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('The predicted sign is {{ pred_class }}'))"><span aria-hidden="true">🔊</span> Speak</button>

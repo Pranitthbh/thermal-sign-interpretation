@@ -20,9 +20,9 @@ body { background: #f5f6fa; color: #1f2333; }
 <nav class="navbar navbar-dark mb-4">
 <div class="container">
 <a class="navbar-brand fw-bold" href="/">GestureTherm</a>
-<div class="d-flex align-items-center gap-3">
+<div class="d-flex align-items-center gap-3 mw-100">
 {% if session.get('username') %}
-<span class="text-white">Hi, {{ session.get('username') }}</span>
+<span class="text-white text-truncate">Hi, {{ session.get('username') }}</span>
 <a class="text-white" href="/logout">Logout</a>
 {% else %}
 <a class="text-white" href="/login">Login</a>
