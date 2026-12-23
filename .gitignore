@@ -1,0 +1,12 @@
+# Private: participants' images, consent forms, accounts, personal notes
+Dataset/
+uploads/
+users.db
+*.pdf
+CLAUDE.md
+.env
+
+# Can be created again
+.venv/
+__pycache__/
+.DS_Store

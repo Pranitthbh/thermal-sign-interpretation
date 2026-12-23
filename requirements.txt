@@ -1,0 +1,11 @@
+# Python 3.12. Keras must stay at 3.10.0: mobilenet.h5 was saved with it and fails to load in 3.16.
+flask==3.1.3
+keras==3.10.0
+matplotlib==3.11.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+pyttsx3==2.99
+scikit-learn==1.10.0
+seaborn==0.13.2
+tensorflow==2.20.0

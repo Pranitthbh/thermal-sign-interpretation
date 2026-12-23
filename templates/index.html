@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1 class="h2 fw-bold">Read a hand sign from a thermal image</h1>
+<p class="mb-4">Upload a thermal photo of one hand. The model picks the closest of four signs.</p>
+
+<div class="row g-4">
+<div class="col-md-6">
+<div class="card h-100"><div class="card-body p-4">
+<h2 class="h5 mb-3">1. Your image</h2>
+<form method="post" action="/predict#result" enctype="multipart/form-data">
+<div class="preview mb-3">
+<img id="preview" alt="Your chosen image" {% if image_data %}src="{{ image_data }}"{% else %}hidden{% endif %}>
+<span id="empty" {% if image_data %}hidden{% endif %}>Your image will show here</span>
+</div>
+<label class="form-label" for="image">Choose an image (PNG, JPG, JPEG or BMP, up to 10 MB)</label>
+<input class="form-control mb-3" type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.bmp" required>
+<button class="btn btn-primary btn-lg w-100" type="submit">Predict sign</button>
+</form>
+</div></div>
+</div>
+
+<div class="col-md-6">
+<div class="card h-100"><div class="card-body p-4" id="result" aria-live="polite">
+<h2 class="h5 mb-3">2. Result</h2>
+{% if pred_class %}
+{% include 'result.html' %}
+{% else %}
+<p>The predicted sign and confidence will show here.</p>
+{% endif %}
+</div></div>
+</div>
+</div>
+
+<h2 class="h5 mt-5 mb-3">Signs the model knows</h2>
+<div class="row g-3 text-center">
+{% for name, icon in signs.items() %}
+<div class="col-6 col-md-3"><div class="card"><div class="card-body">
+<div class="fs-1" aria-hidden="true">{{ icon }}</div>
+<strong>{{ name }}</strong>
+</div></div></div>
+{% endfor %}
+</div>
+
+<script>
+document.getElementById('image').addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    document.getElementById('empty').hidden = true;
+    // A new image makes the old result wrong, so clear it.
+    document.getElementById('result').innerHTML =
+        '<h2 class="h5 mb-3">2. Result</h2><p>Press "Predict sign" to see the result.</p>';
+});
+</script>
+{% endblock %}

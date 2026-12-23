@@ -1,0 +1,13 @@
+{# The result panel, included by index.html #}
+{% set percent = '>99.9' if confidence > 0.999 else '%.1f'|format(confidence * 100) %}
+<div class="text-center">
+<div class="display-1" aria-hidden="true">{{ signs[pred_class] }}</div>
+<p class="mb-0">Predicted sign</p>
+<p class="display-4 fw-bold">{{ pred_class }}</p>
+</div>
+<div class="d-flex justify-content-between"><span>Confidence</span><strong>{{ percent }}%</strong></div>
+<div class="progress my-2" style="height: 1rem;" role="progressbar" aria-label="Confidence" aria-valuenow="{{ (confidence * 100)|round|int }}" aria-valuemin="0" aria-valuemax="100">
+<div class="progress-bar" style="width: {{ confidence * 100 }}%"></div>
+</div>
+<p class="small">Confidence is how sure the model is. It can still be wrong.</p>
+<button class="btn btn-outline-primary" type="button" onclick="speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('The predicted sign is {{ pred_class }}'))">🔊 Speak</button>
