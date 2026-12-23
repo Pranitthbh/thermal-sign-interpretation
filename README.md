@@ -42,7 +42,7 @@ We made the dataset ourselves:
 - We cropped the images and sorted them into four classes.
 - This version of the project has 272 images: FIST 67, ONE 69, PALM 68, SUPER 68.
 
-The full dataset is not shared here, because the images come from volunteers. Only one image, with no name or personal details, appears in the demo.
+The full dataset is not shared here, because the images come from volunteers. Only one image, with no name or personal details, appears in the demo and as the sample image in the app.
 
 ## Results
 

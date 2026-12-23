@@ -32,6 +32,11 @@ class PredictTest(unittest.TestCase):
         self.assertIn('could not read this image', upload(b'not an image').text)
         self.assertIn('too large', upload(b'x' * (11 * 1024 * 1024)).text)
 
+    def test_sample_image_can_be_predicted(self):
+        sample = web.app.test_client().get('/static/sample.jpg')
+        self.assertEqual(sample.status_code, 200)
+        self.assertIn('SUPER', upload(sample.data, 'sample.jpg').text.split('id="signs"')[0])
+
     def test_missing_model_shows_message(self):
         with patch.object(web, 'model', None):
             self.assertIn('model file', upload(self.png).text)

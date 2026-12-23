@@ -15,6 +15,7 @@
 <label class="form-label" for="image">Choose an image (PNG, JPG, JPEG or BMP, up to 10 MB)</label>
 <input class="form-control mb-3" type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.bmp" required>
 <button class="btn btn-primary btn-lg w-100" type="submit">Predict sign</button>
+<button class="btn btn-outline-primary w-100 mt-2" type="button" id="sample">Try a sample image</button>
 </form>
 </div></div>
 </div>
@@ -75,6 +76,21 @@ document.getElementById('image').addEventListener('change', function () {
     // A new image makes the old result wrong, so show the four signs again.
     document.getElementById('prediction')?.remove();
     document.getElementById('signs').hidden = false;
+});
+
+// Put the sample in the file input, so it goes through the same steps as any upload.
+document.getElementById('sample').addEventListener('click', async () => {
+    const input = document.getElementById('image');
+    try {
+        const response = await fetch("{{ url_for('static', filename='sample.jpg') }}");
+        if (!response.ok) throw new Error(response.status);
+        const files = new DataTransfer();
+        files.items.add(new File([await response.blob()], 'sample.jpg', {type: 'image/jpeg'}));
+        input.files = files.files;
+        input.dispatchEvent(new Event('change'));
+    } catch {
+        alert('The sample image could not be loaded. Please choose your own image.');
+    }
 });
 </script>
 {% endblock %}
