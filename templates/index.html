@@ -23,22 +23,21 @@
 <div class="card h-100"><div class="card-body p-4" id="result" aria-live="polite">
 <h2 class="h5 mb-3">2. Result</h2>
 {% if pred_class %}
-{% include 'result.html' %}
-{% else %}
-<p>The predicted sign and confidence will show here.</p>
+<div id="prediction">{% include 'result.html' %}</div>
 {% endif %}
-</div></div>
-</div>
-</div>
-
-<h2 class="h5 mt-5 mb-3">Signs the model knows</h2>
+<div id="signs" {% if pred_class %}hidden{% endif %}>
+<p>The model will pick one of these four signs:</p>
 <div class="row g-3 text-center">
 {% for name, icon in signs.items() %}
-<div class="col-6 col-md-3"><div class="card"><div class="card-body">
+<div class="col-6"><div class="sign">
 <div class="fs-1" aria-hidden="true">{{ icon }}</div>
 <strong>{{ name }}</strong>
-</div></div></div>
+</div></div>
 {% endfor %}
+</div>
+</div>
+</div></div>
+</div>
 </div>
 
 <script>
@@ -59,9 +58,9 @@ document.getElementById('image').addEventListener('change', function () {
     preview.src = URL.createObjectURL(file);
     preview.hidden = false;
     empty.hidden = true;
-    // A new image makes the old result wrong, so clear it.
-    document.getElementById('result').innerHTML =
-        '<h2 class="h5 mb-3">2. Result</h2><p>Press "Predict sign" to see the result.</p>';
+    // A new image makes the old result wrong, so show the four signs again.
+    document.getElementById('prediction')?.remove();
+    document.getElementById('signs').hidden = false;
 });
 </script>
 {% endblock %}
