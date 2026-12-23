@@ -7,7 +7,7 @@ It was a team Bachelor of Engineering final-year project at Malnad College of En
 
 ![Demo: choose an image, press Predict sign, and see the sign SUPER with 74.5% confidence](demo.gif)
 
-*A real prediction on one of our dataset images. The hand is hidden here to protect the volunteer's privacy. The app itself shows the image you upload.*
+*A real prediction on one image from our dataset.*
 
 ## How it works
 
@@ -42,7 +42,7 @@ We made the dataset ourselves:
 - We cropped the images and sorted them into four classes.
 - This version of the project has 272 images: FIST 67, ONE 69, PALM 68, SUPER 68.
 
-The images are not shared here, because they come from volunteers.
+The full dataset is not shared here, because the images come from volunteers. Only one image, with no name or personal details, appears in the demo.
 
 ## Results
 
